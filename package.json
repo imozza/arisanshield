@@ -1,0 +1,23 @@
+{
+  "name": "arisanshield",
+  "version": "0.1.0",
+  "description": "Private arisan (rotating savings) and split-bill on BNB Chain with AnomaPay shielded payments",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/test-planner.mjs && node scripts/test-sdk.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "type": "module",
+  "private": true
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ArisanShield — Private arisan & split-bill on BNB Chain with AnomaPay</title>
+<meta name="description" content="Run a private arisan (rotating savings circle) and split bills on BNB Chain with AnomaPay shielded payments. No public wallet history for your community." />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<header>
+  <h1>🛡️ ArisanShield</h1>
+  <p class="tagline">Private <em>arisan</em> (rotating savings) &amp; split-bill for communities on <strong>BNB Chain</strong>, powered by <strong>AnomaPay</strong> shielded payments.</p>
+  <p id="sdk-status" class="status">Anoma SDK: loading…</p>
+</header>
+
+<main>
+  <section id="identity">
+    <h2>1 · Your private Pay Address</h2>
+    <p>An arisan organizer normally collects money into a public wallet — everyone can see every member's balance and history forever. A Pay Address fixes that: members pay you shielded, and nobody's wallet is exposed.</p>
+    <button id="create-address">Create my Pay Address</button>
+    <button id="download-backup" disabled>Download keyring backup</button>
+    <textarea id="pay-address" rows="3" readonly placeholder="Your 184-character AnomaPay Pay Address will appear here"></textarea>
+    <p class="note">Keyring is generated locally by the real <code>@anomaorg/anoma-app-sdk</code> and kept only in this tab's session. Never share the backup.</p>
+  </section>
+
+  <section id="arisan">
+    <h2>2 · Plan a private arisan</h2>
+    <label>Members (one name per line)
+      <textarea id="members" rows="5">Sari
+Budi
+Rina
+Agus
+Dewi</textarea>
+    </label>
+    <label>Contribution per round (USDT)
+      <input id="contribution" type="number" value="20" min="1" step="any" />
+    </label>
+    <button id="plan-arisan">Build rotation schedule</button>
+    <div id="schedule"></div>
+    <p class="note">Each round, every member pays the round's recipient shielded via their Pay Address — the pot size is known to the group, but no member's wallet history leaks on-chain.</p>
+  </section>
+
+  <section id="split">
+    <h2>3 · Split a bill privately</h2>
+    <label>Total (USDT) <input id="split-total" type="number" value="90" min="0" step="any" /></label>
+    <label>People <input id="split-people" type="number" value="4" min="1" step="1" /></label>
+    <button id="plan-split">Split it</button>
+    <p id="split-result"></p>
+  </section>
+
+  <section id="pay">
+    <h2>4 · Pay someone shielded</h2>
+    <label>Recipient Pay Address
+      <textarea id="recipient" rows="3" placeholder="Paste a Pay Address (validated by the real SDK)"></textarea>
+    </label>
+    <label>Amount (USDT) <input id="pay-amount" type="number" value="20" min="0" step="any" /></label>
+    <label>Memo <input id="pay-memo" type="text" value="Arisan round 1" /></label>
+    <button id="validate">Validate address</button>
+    <button id="make-link">Create payment link</button>
+    <p id="pay-result"></p>
+    <p id="payment-link"></p>
+  </section>
+
+  <section id="explainer">
+    <h2>What stays private?</h2>
+    <table>
+      <tr><th></th><th>Public wallet</th><th>AnomaPay shielded</th></tr>
+      <tr><td>Sender</td><td>Visible forever</td><td>Hidden</td></tr>
+      <tr><td>Recipient</td><td>Visible forever</td><td>Hidden</td></tr>
+      <tr><td>Amount</td><td>Visible forever</td><td>Hidden</td></tr>
+      <tr><td>Deposit into pool</td><td>—</td><td>Public (one-time shield)</td></tr>
+    </table>
+    <p class="note">Honest limits: shielded settlement needs Heliax-issued backend/indexer credentials, so this demo validates addresses and builds payment links for real, but does not move funds and never fakes a transaction hash. With credentials, the flow is: shield (Permit2 → forwarder) → shielded transfer to Pay Address → unshield.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the BNB Privacy Hackathon — AnomaPay track “Onchain Privacy Made Easy”. LLM-assisted project, disclosed per track rules. Free and open source.</p>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
